@@ -14,7 +14,9 @@ INT32_MAX = 2**31 - 1
 def to_q31(val1: int, val2: int, shift: int) -> int:
     whole = val1 * (1 << 31)
     frac = int((val2 * (1 << 31)) / 1000000)
-    return max(INT32_MIN, min(INT32_MAX, (whole + frac) >> shift))
+    q = whole + frac
+    q = q << -shift if shift < 0 else q >> shift
+    return max(INT32_MIN, min(INT32_MAX, q))
 
 
 def sensor_value_str(val1: int, val2: int) -> str:
@@ -28,7 +30,7 @@ def q31_str(q: int, shift: int) -> str:
 
 
 def all_shifts(val1: int, val2: int) -> list[tuple[int, int, int]]:
-    return [(val1, val2, shift) for shift in range(0, 33)]
+    return [(val1, val2, shift) for shift in [-128, -32, -31, -8, -1, *range(0, 33)]]
 
 
 # (val1, val2, shift)

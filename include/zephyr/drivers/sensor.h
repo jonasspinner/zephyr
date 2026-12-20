@@ -1429,7 +1429,7 @@ static inline float sensor_value_to_float(const struct sensor_value *val)
  * @brief Helper function for converting struct sensor_value to q31.
  *
  * @param val A pointer to a sensor_value struct.
- * @param shift The number of bits to right shift the input value.
+ * @param shift The number of bits to right shift the input value. Negative values shift left.
  * @return The converted value.
  */
 static inline q31_t sensor_value_to_q31(const struct sensor_value *val, int8_t shift)
@@ -1437,7 +1437,16 @@ static inline q31_t sensor_value_to_q31(const struct sensor_value *val, int8_t s
 	int64_t whole = (int64_t)val->val1 * (INT64_C(1) << 31);
 	int64_t frac = (((int64_t)val->val2) * (INT64_C(1) << 31)) / 1000000;
 
-	return (q31_t)CLAMP((whole + frac) >> shift, INT32_MIN, INT32_MAX);
+	int64_t q = whole + frac;
+
+	if (shift < 0) {
+		/* Clamp first so that the multiplication cannot overflow */
+		q = CLAMP(q, INT32_MIN, INT32_MAX) * (INT64_C(1) << MIN(-shift, 31));
+	} else {
+		q >>= shift;
+	}
+
+	return (q31_t)CLAMP(q, INT32_MIN, INT32_MAX);
 }
 
 /**
