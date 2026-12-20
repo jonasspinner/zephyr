@@ -367,6 +367,11 @@ ZTEST(sensor_api, test_sensor_unit_conversion)
 	zassert_equal(data.val1, -2147483648, "the data does not match");
 	zassert_equal(data.val2, 0, "the data does not match");
 
+	ret = sensor_value_from_double(&data, -2147483648.5);
+	zassert_equal(ret, 0, "the data does not match");
+	zassert_equal(data.val1, -2147483648, "the data does not match");
+	zassert_equal(data.val2, -500000, "the data does not match");
+
 	ret = sensor_value_from_double(&data, -2147483649.0);
 	zassert_equal(ret, -ERANGE, "range error expected");
 
@@ -400,6 +405,31 @@ ZTEST(sensor_api, test_sensor_unit_conversion)
 	zassert_equal(ret, -ERANGE, "range error expected");
 
 	ret = sensor_value_from_float(&data, NAN);
+	zassert_equal(ret, -ERANGE, "range error expected");
+
+	/* Test rounding to the nearest millionth */
+	static const struct {
+		double in;
+		struct sensor_value expected;
+	} rounding_test_cases[] = {
+		{2.3, {2, 300000}},
+		{-2.3, {-2, -300000}},
+		{0.9999999, {1, 0}},
+		{-0.9999999, {-1, 0}},
+	};
+
+	ARRAY_FOR_EACH_PTR(rounding_test_cases, tc) {
+		zassert_ok(sensor_value_from_double(&data, tc->in));
+		zassert_equal(data.val1, tc->expected.val1, "the data does not match");
+		zassert_equal(data.val2, tc->expected.val2, "the data does not match");
+
+		zassert_ok(sensor_value_from_float(&data, (float)tc->in));
+		zassert_equal(data.val1, tc->expected.val1, "the data does not match");
+		zassert_equal(data.val2, tc->expected.val2, "the data does not match");
+	}
+
+	/* Rounds up to 2^31 */
+	ret = sensor_value_from_double(&data, 2147483647.9999998);
 	zassert_equal(ret, -ERANGE, "range error expected");
 
 #endif

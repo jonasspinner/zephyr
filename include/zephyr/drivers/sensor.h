@@ -1481,14 +1481,19 @@ static inline int sensor_value_to_fixed_point(uint32_t *val, struct sensor_value
 /**
  * @brief Helper function for converting double to struct sensor_value.
  *
+ * The value is rounded to the nearest millionth.
+ *
  * @param val A pointer to a sensor_value struct.
  * @param inp The converted value.
  * @return 0 if successful, negative errno code if failure.
  */
 static inline int sensor_value_from_double(struct sensor_value *val, double inp)
 {
-	/* Valid range is [-2^31, 2^31). Negated so that NaN is rejected. */
-	if (!(inp >= (double)INT32_MIN && inp < -(double)INT32_MIN)) {
+	/* Round to the nearest millionth */
+	inp += (inp < 0.0) ? -0.5e-6 : 0.5e-6;
+
+	/* Valid range is (-2^31 - 1, 2^31). Negated so that NaN is rejected. */
+	if (!(inp > (double)INT32_MIN - 1.0 && inp < -(double)INT32_MIN)) {
 		return -ERANGE;
 	}
 
@@ -1504,6 +1509,8 @@ static inline int sensor_value_from_double(struct sensor_value *val, double inp)
 /**
  * @brief Helper function for converting float to struct sensor_value.
  *
+ * The value is rounded to the nearest millionth.
+ *
  * @param val A pointer to a sensor_value struct.
  * @param inp The converted value.
  * @return 0 if successful, negative errno code if failure.
@@ -1516,7 +1523,18 @@ static inline int sensor_value_from_float(struct sensor_value *val, float inp)
 	}
 
 	int32_t val1 = (int32_t)inp;
-	int32_t val2 = (int32_t)((inp - (float)val1) * 1000000.0f);
+	/* Round only the fraction, 0.5e-6f would be lost when added to larger values */
+	float micro = (inp - (float)val1) * 1000000.0f;
+	int32_t val2 = (int32_t)(micro + (micro < 0.0f ? -0.5f : 0.5f));
+
+	/* Carry if the fraction was rounded to a whole unit */
+	if (val2 >= 1000000) {
+		val1++;
+		val2 = 0;
+	} else if (val2 <= -1000000) {
+		val1--;
+		val2 = 0;
+	}
 
 	val->val1 = val1;
 	val->val2 = val2;
