@@ -166,4 +166,40 @@ ZTEST(sensor_value, test_value_to_scaled_integers)
 	zassert_equal(sensor_value_to_micro(&b), -2250000, "-2.25 micro");
 }
 
+/* Scaled integers -> struct sensor_value ----------------------------------- */
+
+ZTEST(sensor_value, test_value_from_milli)
+{
+	struct sensor_value out;
+
+	zassert_ok(sensor_value_from_milli(&out, INT64_C(2147483647999)));
+	zassert_equal(out.val1, INT32_MAX, "max val1");
+	zassert_equal(out.val2, 999000, "max val2");
+
+	zassert_ok(sensor_value_from_milli(&out, INT64_C(-2147483648999)));
+	zassert_equal(out.val1, INT32_MIN, "min val1");
+	zassert_equal(out.val2, -999000, "min val2");
+
+	zassert_equal(sensor_value_from_milli(&out, INT64_C(2147483648000)), -ERANGE, "above max");
+	zassert_equal(sensor_value_from_milli(&out, INT64_C(-2147483649000)), -ERANGE, "below min");
+}
+
+ZTEST(sensor_value, test_value_from_micro)
+{
+	struct sensor_value out;
+
+	zassert_ok(sensor_value_from_micro(&out, INT64_C(2147483647999999)));
+	zassert_equal(out.val1, INT32_MAX, "max val1");
+	zassert_equal(out.val2, 999999, "max val2");
+
+	zassert_ok(sensor_value_from_micro(&out, INT64_C(-2147483648999999)));
+	zassert_equal(out.val1, INT32_MIN, "min val1");
+	zassert_equal(out.val2, -999999, "min val2");
+
+	zassert_equal(sensor_value_from_micro(&out, INT64_C(2147483648000000)), -ERANGE,
+		      "above max");
+	zassert_equal(sensor_value_from_micro(&out, INT64_C(-2147483649000000)), -ERANGE,
+		      "below min");
+}
+
 ZTEST_SUITE(sensor_value, NULL, NULL, NULL, NULL, NULL);

@@ -1699,8 +1699,8 @@ static inline int64_t sensor_value_to_micro(const struct sensor_value *val)
  */
 static inline int sensor_value_from_milli(struct sensor_value *val, int64_t milli)
 {
-	if (milli < ((int64_t)INT32_MIN - 1) * 1000LL ||
-			milli > ((int64_t)INT32_MAX + 1) * 1000LL) {
+	if (milli <= ((int64_t)INT32_MIN - 1) * 1000LL ||
+	    milli >= ((int64_t)INT32_MAX + 1) * 1000LL) {
 		return -ERANGE;
 	}
 
@@ -1719,8 +1719,8 @@ static inline int sensor_value_from_milli(struct sensor_value *val, int64_t mill
  */
 static inline int sensor_value_from_micro(struct sensor_value *val, int64_t micro)
 {
-	if (micro < ((int64_t)INT32_MIN - 1) * 1000000LL ||
-			micro > ((int64_t)INT32_MAX + 1) * 1000000LL) {
+	if (micro <= ((int64_t)INT32_MIN - 1) * 1000000LL ||
+	    micro >= ((int64_t)INT32_MAX + 1) * 1000000LL) {
 		return -ERANGE;
 	}
 
