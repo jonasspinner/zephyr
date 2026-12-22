@@ -33,6 +33,16 @@ K_DEDICATED_WORK_QUEUE_DEFINE(modbus, MODBUS);
 
 DT_INST_FOREACH_STATUS_OKAY(MB_RTU_DEFINE_GPIO_CFGS)
 
+#ifdef CONFIG_MODBUS_SERIAL
+/* The UART driver may use DMA to access the buffer in asynchronous mode */
+#define MB_SERIAL_BUF_ATTR COND_CODE_1(CONFIG_MODBUS_SERIAL_ASYNC_API, (__nocache), ())
+
+#define MB_SERIAL_DEFINE_BUF(inst)                                                                 \
+	static uint8_t modbus_serial_buffer_##inst[MODBUS_SERIAL_BUF_SIZE] MB_SERIAL_BUF_ATTR;
+
+DT_INST_FOREACH_STATUS_OKAY(MB_SERIAL_DEFINE_BUF)
+#endif
+
 #define MB_RTU_ASSIGN_GPIO_CFG(inst, prop)			\
 	COND_CODE_1(DT_INST_NODE_HAS_PROP(inst, prop),		\
 		    (&prop##_cfg_##inst), (NULL))
@@ -41,6 +51,7 @@ DT_INST_FOREACH_STATUS_OKAY(MB_RTU_DEFINE_GPIO_CFGS)
 		.dev = DEVICE_DT_GET(DT_INST_PARENT(inst)),	\
 		.de = MB_RTU_ASSIGN_GPIO_CFG(inst, de_gpios),	\
 		.re = MB_RTU_ASSIGN_GPIO_CFG(inst, re_gpios),	\
+		.uart_buf = modbus_serial_buffer_##inst,	\
 	},
 
 #ifdef CONFIG_MODBUS_SERIAL

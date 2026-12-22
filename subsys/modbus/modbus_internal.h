@@ -96,7 +96,7 @@ struct modbus_serial_config {
 	/* Number of bytes received or to send */
 	uint16_t uart_buf_ctr;
 	/* Storage of received characters or characters to send */
-	uint8_t uart_buf[MODBUS_SERIAL_BUF_SIZE];
+	uint8_t *uart_buf;
 };
 
 #define MODBUS_STATE_CONFIGURED		0

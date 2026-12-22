@@ -55,6 +55,7 @@ config MODBUS_SERIAL
 config MODBUS_SERIAL_ASYNC_API
 	depends on MODBUS_SERIAL && UART_ASYNC_API
 	bool "Modbus over serial line UART ASYNC API support"
+	imply NOCACHE_MEMORY if ARCH_HAS_NOCACHE_MEMORY_SUPPORT
 	help
 	  Use UART ASYNC API for Modbus over serial line.
 

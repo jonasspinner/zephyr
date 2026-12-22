@@ -86,7 +86,7 @@ static void modbus_serial_rx_on(struct modbus_context *ctx)
 		int err;
 
 		err = uart_rx_enable(cfg->dev, cfg->uart_buf,
-				     sizeof(cfg->uart_buf), cfg->rtu_timeout);
+				     MODBUS_SERIAL_BUF_SIZE, cfg->rtu_timeout);
 		if (err) {
 			LOG_ERR("uart_rx_enable failed with %d", err);
 		}
@@ -373,7 +373,7 @@ static void cb_handler_rx(struct modbus_context *ctx)
 			cfg->uart_buf_ctr = 0;
 		}
 
-		if (cfg->uart_buf_ctr < sizeof(cfg->uart_buf)) {
+		if (cfg->uart_buf_ctr < MODBUS_SERIAL_BUF_SIZE) {
 			*cfg->uart_buf_ptr++ = c;
 			cfg->uart_buf_ctr++;
 		}
