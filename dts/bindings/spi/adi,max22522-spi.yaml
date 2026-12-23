@@ -1,0 +1,47 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 SPI controller
+
+description: |
+  The driver supports words of 8 bits, MSB first, in all four modes.
+
+  Devices without an entry in cs-gpios use the chip select CS0 of the controller (GPIO2_1), so there
+  can only be one of them. It has to be active low. The second chip select CS1 of the controller is
+  not supported, use its pin GPIO2_0 as a GPIO instead.
+
+compatible: "adi,max22522-spi"
+
+include: [spi-controller.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clocks:
+    required: true
+
+  pinctrl-0:
+    required: true
+
+  pinctrl-names:
+    required: true
+
+examples:
+  - |
+    &spi {
+        cs-gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
+
+        /* Uses GPIO2_0 */
+        sensor@0 {
+            reg = <0>;
+        };
+
+        /* Uses CS0 */
+        eeprom@1 {
+            reg = <1>;
+        };
+    };
