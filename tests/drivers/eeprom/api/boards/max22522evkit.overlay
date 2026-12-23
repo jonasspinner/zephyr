@@ -1,0 +1,22 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* Place the shunts of J20 */
+
+/ {
+	aliases {
+		eeprom-0 = &i2c_eeprom;
+	};
+};
+
+&i2c_eeprom {
+	status = "okay";
+};
+
+/* The test writes to all EEPROMs, but this one contains the firmware that the MAX22522 boots */
+&spi_eeprom {
+	status = "disabled";
+};
