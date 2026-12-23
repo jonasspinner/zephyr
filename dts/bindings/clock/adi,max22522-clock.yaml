@@ -1,0 +1,50 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 clock control
+
+description: |
+  Generates HCLK, the clock of the core and the peripherals. The clocks property selects its source:
+
+  - clk_osc: the raw oscillator, 18.432 MHz with a tolerance of 5 %. This is the default.
+  - clk_posc: the precision oscillator with the PLL, 36.864 MHz. It needs a resistor at ORES.
+
+  The clock-frequency of cpu0 has to match.
+
+  An external clock is not supported.
+
+compatible: "adi,max22522-clock"
+
+include: [clock-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  clocks:
+    required: true
+
+  clock-div:
+    type: int
+    default: 1
+    min: 1
+    max: 16
+    description: Divides the source to get HCLK.
+
+  "#clock-cells":
+    const: 0
+
+examples:
+  - |
+    /* Use the precision oscillator with 36.864 MHz */
+    &clk_posc {
+        status = "okay";
+    };
+
+    &clk_ctrl {
+        clocks = <&clk_posc>;
+    };
+
+    &cpu0 {
+        clock-frequency = <36864000>;
+    };
