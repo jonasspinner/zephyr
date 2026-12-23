@@ -16,4 +16,25 @@
 		zephyr,flash = &code_ram;
 		zephyr,sram = &sram0;
 	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		blue_led: led_0 {
+			gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
+			label = "D1 blue";
+		};
+	};
+
+	aliases {
+		led0 = &blue_led;
+	};
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&gpio2 {
+	status = "okay";
 };

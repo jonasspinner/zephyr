@@ -6,5 +6,7 @@ arch: arm
 toolchain:
   - zephyr
   - gnuarmemb
+supported:
+  - gpio
 ram: 16
 flash: 48
