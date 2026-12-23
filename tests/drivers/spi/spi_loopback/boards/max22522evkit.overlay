@@ -1,0 +1,28 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Connect MISO (GPIO2_3, J5 pin 5) to MOSI (GPIO2_4, J5 pin 6). The chip select is GPIO2_0, so
+ * that the SPI EEPROM does not receive the data.
+ */
+
+/delete-node/ &spi_eeprom;
+
+&spi {
+	cs-gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
+
+	slow@0 {
+		compatible = "test-spi-loopback-slow";
+		reg = <0>;
+		spi-max-frequency = <500000>;
+	};
+
+	fast@0 {
+		compatible = "test-spi-loopback-fast";
+		reg = <0>;
+		spi-max-frequency = <4608000>;
+	};
+};
