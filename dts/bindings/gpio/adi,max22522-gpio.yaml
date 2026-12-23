@@ -1,0 +1,31 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 GPIO bank
+
+description: |
+  Only pin 0 of a bank can generate interrupts. It cannot be an output at the same time.
+
+  The hardware only detects levels, the driver emulates edges by waiting for the opposite level
+  after each interrupt. Pulses that end before the interrupt is handled can be missed.
+
+compatible: "adi,max22522-gpio"
+
+include: [gpio-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  ngpios:
+    required: true
+
+  "#gpio-cells":
+    const: 2
+
+gpio-cells:
+  - pin
+  - flags
