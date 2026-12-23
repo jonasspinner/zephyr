@@ -1,0 +1,9 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+board:
+  name: max22522evkit
+  full_name: MAX22522EVKIT
+  vendor: adi
+  socs:
+    - name: max22522

@@ -1,0 +1,15 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Search the RTT control block only in the data RAM of the application. The rest of the RAM can
+ * contain control blocks of applications that were loaded before.
+ */
+int ConfigTargetSettings(void)
+{
+	JLINK_ExecCommand("SetRTTSearchRanges @sram_addr@ @sram_size@");
+
+	return 0;
+}
