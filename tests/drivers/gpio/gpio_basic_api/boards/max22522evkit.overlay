@@ -1,0 +1,14 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* Connect GPIO1_3 and GPIO1_0 on J4 */
+/ {
+	resources {
+		compatible = "test-gpio-basic-api";
+		out-gpios = <&gpio1 3 0>;
+		in-gpios = <&gpio1 0 0>;
+	};
+};
