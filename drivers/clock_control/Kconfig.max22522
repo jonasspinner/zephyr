@@ -1,0 +1,10 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config CLOCK_CONTROL_MAX22522
+	bool "MAX22522 clock control driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_CLOCK_ENABLED
+	help
+	  Enable the clock control driver of the MAX22522. It selects the source of the system
+	  clock and starts the PLL.
