@@ -38,3 +38,33 @@
 &gpio2 {
 	status = "okay";
 };
+
+&pinctrl {
+	i2c_scl_gpio1_1: i2c_scl_gpio1_1 {
+		pinmux = <MAX22522_GPIO1_1_I2C_SCL>;
+		bias-pull-up;
+	};
+
+	i2c_sda_gpio1_2: i2c_sda_gpio1_2 {
+		pinmux = <MAX22522_GPIO1_2_I2C_SDA>;
+		bias-pull-up;
+	};
+};
+
+&i2c {
+	pinctrl-0 = <&i2c_scl_gpio1_1 &i2c_sda_gpio1_2>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	/* Only connected if the shunts of J20 are placed */
+	i2c_eeprom: eeprom@50 {
+		compatible = "st,m24xxx", "atmel,at24";
+		reg = <0x50>;
+		size = <DT_SIZE_K(16)>;
+		/* The pages have 64 bytes, but the I2C controller only writes up to 31 */
+		pagesize = <16>;
+		address-width = <16>;
+		timeout = <5>;
+		status = "disabled";
+	};
+};
