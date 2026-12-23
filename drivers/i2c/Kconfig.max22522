@@ -1,0 +1,10 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config I2C_MAX22522
+	bool "MAX22522 I2C driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_I2C_ENABLED
+	select PINCTRL
+	help
+	  Enable the I2C controller driver of the MAX22522.
