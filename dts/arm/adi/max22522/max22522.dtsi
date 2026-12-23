@@ -31,6 +31,14 @@
 			clock-frequency = <18432000>;
 			#clock-cells = <0>;
 		};
+
+		/* Precision oscillator, the input of the PLL */
+		clk_posc: clk-posc {
+			compatible = "fixed-clock";
+			clock-frequency = <921600>;
+			#clock-cells = <0>;
+			status = "disabled";
+		};
 	};
 
 	soc {
@@ -93,6 +101,14 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			status = "disabled";
+		};
+
+		clk_ctrl: clock-controller@40030000 {
+			compatible = "adi,max22522-clock";
+			reg = <0x40030000 0x90>;
+			interrupts = <7 0>;
+			clocks = <&clk_osc>;
+			#clock-cells = <0>;
 		};
 
 		spi: spi@48009000 {
