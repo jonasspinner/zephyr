@@ -7,6 +7,8 @@ toolchain:
   - zephyr
   - gnuarmemb
 supported:
+  - eeprom
   - gpio
+  - i2c
 ram: 16
 flash: 48
