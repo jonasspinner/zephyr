@@ -111,6 +111,20 @@
 			#clock-cells = <0>;
 		};
 
+		enhanced_timer: timer@40080000 {
+			compatible = "adi,max22522-timer";
+			reg = <0x40080000 0x28>;
+			interrupts = <8 0>;
+			clocks = <&clk_ctrl>;
+			status = "disabled";
+
+			pwm: pwm {
+				compatible = "adi,max22522-pwm";
+				#pwm-cells = <3>;
+				status = "disabled";
+			};
+		};
+
 		spi: spi@48009000 {
 			compatible = "adi,max22522-spi";
 			reg = <0x48009000 0x4c>;
