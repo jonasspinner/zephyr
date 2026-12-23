@@ -1,0 +1,11 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SPI_MAX22522
+	bool "MAX22522 SPI driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_SPI_ENABLED
+	select PINCTRL
+	select SPI_HAS_INTERRUPT_DRIVEN
+	help
+	  Enable the SPI controller driver of the MAX22522.
