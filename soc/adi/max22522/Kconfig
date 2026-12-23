@@ -5,7 +5,8 @@ config SOC_MAX22522
 	select ARM
 	select CPU_CORTEX_M0
 	select CPU_CORTEX_M_HAS_SYSTICK
+	# The driver sets the clock of the core, on which the system timer depends.
+	select CLOCK_CONTROL
 	# The boot ROM or a debugger starts the image, not a hardware reset.
 	select INIT_ARCH_HW_AT_BOOT
 	select HAS_SEGGER_RTT if ZEPHYR_SEGGER_MODULE
-	select SOC_EARLY_INIT_HOOK
