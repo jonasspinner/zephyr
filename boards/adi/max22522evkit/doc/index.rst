@@ -30,7 +30,7 @@ Supported Features
 System Clock
 ============
 
-The core runs at 18.432 MHz, from the raw oscillator.
+The core runs at 36.864 MHz, from the precision oscillator with the PLL.
 
 Memory
 ======

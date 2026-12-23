@@ -31,6 +31,18 @@
 	};
 };
 
+&cpu0 {
+	clock-frequency = <36864000>;
+};
+
+&clk_posc {
+	status = "okay";
+};
+
+&clk_ctrl {
+	clocks = <&clk_posc>;
+};
+
 &gpio1 {
 	status = "okay";
 };
