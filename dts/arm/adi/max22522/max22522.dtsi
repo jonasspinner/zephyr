@@ -94,6 +94,16 @@
 			#size-cells = <0>;
 			status = "disabled";
 		};
+
+		spi: spi@48009000 {
+			compatible = "adi,max22522-spi";
+			reg = <0x48009000 0x4c>;
+			interrupts = <3 0>;
+			clocks = <&clk_osc>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
 	};
 };
 
