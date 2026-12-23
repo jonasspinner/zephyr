@@ -49,6 +49,22 @@
 		pinmux = <MAX22522_GPIO1_2_I2C_SDA>;
 		bias-pull-up;
 	};
+
+	spi_cs0_gpio2_1: spi_cs0_gpio2_1 {
+		pinmux = <MAX22522_GPIO2_1_SPI_CS0>;
+	};
+
+	spi_sclk_gpio2_2: spi_sclk_gpio2_2 {
+		pinmux = <MAX22522_GPIO2_2_SPI_SCLK>;
+	};
+
+	spi_miso_gpio2_3: spi_miso_gpio2_3 {
+		pinmux = <MAX22522_GPIO2_3_SPI_MISO>;
+	};
+
+	spi_mosi_gpio2_4: spi_mosi_gpio2_4 {
+		pinmux = <MAX22522_GPIO2_4_SPI_MOSI>;
+	};
 };
 
 &i2c {
@@ -66,5 +82,23 @@
 		address-width = <16>;
 		timeout = <5>;
 		status = "disabled";
+	};
+};
+
+&spi {
+	pinctrl-0 = <&spi_cs0_gpio2_1 &spi_sclk_gpio2_2 &spi_miso_gpio2_3 &spi_mosi_gpio2_4>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	spi_eeprom: eeprom@0 {
+		compatible = "atmel,at25";
+		reg = <0>;
+		size = <DT_SIZE_K(128)>;
+		pagesize = <256>;
+		address-width = <24>;
+		spi-max-frequency = <DT_FREQ_M(10)>;
+		timeout = <5>;
+		/* Contains the firmware that the MAX22522 boots */
+		read-only;
 	};
 };

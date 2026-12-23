@@ -10,5 +10,6 @@ supported:
   - eeprom
   - gpio
   - i2c
+  - spi
 ram: 16
 flash: 48
