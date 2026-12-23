@@ -1,0 +1,19 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <adi/max22522/max22522.dtsi>
+
+/ {
+	model = "Analog Devices MAX22522EVKIT";
+	compatible = "adi,max22522evkit";
+
+	chosen {
+		zephyr,flash = &code_ram;
+		zephyr,sram = &sram0;
+	};
+};

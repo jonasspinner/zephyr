@@ -1,0 +1,10 @@
+identifier: max22522evkit
+name: MAX22522EVKIT
+vendor: adi
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 16
+flash: 48
