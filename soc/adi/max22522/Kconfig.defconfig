@@ -1,0 +1,16 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_MAX22522
+
+config NUM_IRQS
+	default 10
+
+config SYS_CLOCK_HW_CYCLES_PER_SEC
+	default $(dt_node_int_prop_int,/cpus/cpu@0,clock-frequency)
+
+# 18.432 MHz is not a multiple of the default 10 kHz tick rate.
+config SYS_CLOCK_TICKS_PER_SEC
+	default 8000 if TICKLESS_KERNEL
+
+endif # SOC_MAX22522

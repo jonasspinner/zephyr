@@ -1,0 +1,60 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <arm/armv6-m.dtsi>
+#include <freq.h>
+#include <mem.h>
+
+/ {
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-m0";
+			reg = <0>;
+			clock-frequency = <18432000>;
+		};
+	};
+
+	clocks {
+		/* Raw oscillator, the source of HCLK after reset */
+		clk_osc: clk-osc {
+			compatible = "fixed-clock";
+			clock-frequency = <18432000>;
+			#clock-cells = <0>;
+		};
+	};
+
+	soc {
+		/*
+		 * One RAM of 64 kB for code and data. The boot ROM or a debugger loads the
+		 * application to the first part, which also holds the initial values of the
+		 * variables. This way, the application can start again after a reset that does not
+		 * load it again. Applications can move the boundary.
+		 */
+		code_ram: memory@0 {
+			compatible = "mmio-sram";
+			reg = <0x00000000 DT_SIZE_K(48)>;
+		};
+
+		sram0: memory@c000 {
+			compatible = "mmio-sram";
+			reg = <0x0000c000 DT_SIZE_K(16)>;
+		};
+
+		data_ram: memory@30000000 {
+			compatible = "zephyr,memory-region", "mmio-sram";
+			reg = <0x30000000 DT_SIZE_K(4)>;
+			zephyr,memory-region = "DATA_RAM";
+		};
+	};
+};
+
+&nvic {
+	arm,num-irq-priority-bits = <2>;
+};

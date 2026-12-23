@@ -1,0 +1,10 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_MAX22522
+	bool
+	help
+	  Analog Devices MAX22522
+
+config SOC
+	default "max22522" if SOC_MAX22522
