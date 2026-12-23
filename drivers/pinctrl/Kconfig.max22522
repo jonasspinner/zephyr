@@ -1,0 +1,9 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config PINCTRL_MAX22522
+	bool "MAX22522 pin controller driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_PINCTRL_ENABLED
+	help
+	  Enable the pin controller driver of the MAX22522.

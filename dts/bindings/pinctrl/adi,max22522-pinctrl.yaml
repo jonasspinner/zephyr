@@ -1,0 +1,45 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 pin controller
+
+description: |
+  Selects the alternate functions and the pull resistors of the pins.
+
+  The hardware enables some functions for several pins at once: the I2C pins GPIO1_1 and GPIO1_2,
+  and the SPI pins GPIO2_1 to GPIO2_4. These pins have to be configured together.
+
+compatible: "adi,max22522-pinctrl"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+child-binding:
+  description: Configuration of one pin
+
+  include:
+    - name: pincfg-node.yaml
+      property-allowlist:
+        - bias-disable
+        - bias-pull-down
+        - bias-pull-up
+
+  properties:
+    pinmux:
+      type: int
+      required: true
+      description: |
+        Pin and function, one of the definitions in
+        include/zephyr/dt-bindings/pinctrl/max22522-pinctrl.h.
+
+examples:
+  - |
+    &pinctrl {
+        i2c_scl_gpio1_1: i2c_scl_gpio1_1 {
+            pinmux = <MAX22522_GPIO1_1_I2C_SCL>;
+            bias-pull-up;
+        };
+    };
