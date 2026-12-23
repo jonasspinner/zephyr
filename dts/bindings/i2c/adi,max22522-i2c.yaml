@@ -1,0 +1,32 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 I2C controller
+
+description: |
+  The hardware limits the transfers. The driver returns -ENOTSUP for all others:
+
+  - Writes have up to 31 bytes.
+  - Reads have up to 32 bytes and have to follow a write of 1 to 30 bytes, for example a register
+    address, with a repeated START. Reading without a write is not possible.
+  - Two writes cannot be combined with a repeated START.
+
+compatible: "adi,max22522-i2c"
+
+include: [i2c-controller.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clocks:
+    required: true
+
+  pinctrl-0:
+    required: true
+
+  pinctrl-names:
+    required: true
