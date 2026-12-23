@@ -1,0 +1,10 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config PWM_MAX22522
+	bool "MAX22522 PWM driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_PWM_ENABLED
+	select PINCTRL
+	help
+	  Enable the PWM driver for the enhanced timer of the MAX22522.

@@ -1,0 +1,22 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 enhanced timer
+
+description: |
+  A 32-bit timer that runs from the system clock. Its child nodes select the function, and only one
+  of them can be enabled.
+
+compatible: "adi,max22522-timer"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clocks:
+    required: true
