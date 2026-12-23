@@ -10,6 +10,7 @@
 #include <string.h>
 
 #include <zephyr/device.h>
+#include <zephyr/drivers/clock_control.h>
 #include <zephyr/drivers/pinctrl.h>
 #include <zephyr/drivers/spi.h>
 #include <zephyr/irq.h>
@@ -50,7 +51,7 @@ struct spi_max22522_regs {
 
 struct spi_max22522_config {
 	struct spi_max22522_regs *regs;
-	uint32_t clock_frequency;
+	const struct device *clock_dev;
 	const struct pinctrl_dev_config *pinctrl;
 	void (*irq_connect)(void);
 };
@@ -65,7 +66,9 @@ static int spi_max22522_configure(const struct device *dev, const struct spi_con
 {
 	const struct spi_max22522_config *config = dev->config;
 	struct spi_max22522_data *data = dev->data;
+	uint32_t clock_frequency;
 	uint32_t divider;
+	int ret;
 
 	if (spi_context_configured(&data->ctx, spi_cfg)) {
 		return 0;
@@ -86,6 +89,11 @@ static int spi_max22522_configure(const struct device *dev, const struct spi_con
 		return -EINVAL;
 	}
 
+	ret = clock_control_get_rate(config->clock_dev, NULL, &clock_frequency);
+	if (ret != 0) {
+		return ret;
+	}
+
 	data->transfer_config = SPI_MAX22522_TRANSFER_CONFIG_CS_POL;
 	divider = SPI_MAX22522_MIN_DIVIDER;
 	if ((spi_cfg->operation & SPI_MODE_CPOL) != 0U) {
@@ -97,8 +105,7 @@ static int spi_max22522_configure(const struct device *dev, const struct spi_con
 	}
 
 	/* The controller ignores bit 0 */
-	divider = MAX(divider,
-		      ROUND_UP(DIV_ROUND_UP(config->clock_frequency, spi_cfg->frequency), 2U));
+	divider = MAX(divider, ROUND_UP(DIV_ROUND_UP(clock_frequency, spi_cfg->frequency), 2U));
 	if (divider > SPI_MAX22522_MAX_DIVIDER) {
 		return -EINVAL;
 	}
@@ -290,6 +297,10 @@ static int spi_max22522_init(const struct device *dev)
 	struct spi_max22522_data *data = dev->data;
 	int ret;
 
+	if (!device_is_ready(config->clock_dev)) {
+		return -ENODEV;
+	}
+
 	/* Chip select has to be inactive before the pins are connected */
 	data->transfer_config = SPI_MAX22522_TRANSFER_CONFIG_CS_POL;
 	config->regs->transfer_config = data->transfer_config;
@@ -334,7 +345,7 @@ static DEVICE_API(spi, spi_max22522_api) = {
                                                                                                    \
 	static const struct spi_max22522_config spi_max22522_config_##inst = {                     \
 		.regs = (struct spi_max22522_regs *)DT_INST_REG_ADDR(inst),                        \
-		.clock_frequency = DT_PROP(DT_INST_CLOCKS_CTLR(inst), clock_frequency),            \
+		.clock_dev = DEVICE_DT_GET(DT_INST_CLOCKS_CTLR(inst)),                             \
 		.pinctrl = PINCTRL_DT_INST_DEV_CONFIG_GET(inst),                                   \
 		.irq_connect = spi_max22522_irq_connect_##inst,                                    \
 	};                                                                                         \

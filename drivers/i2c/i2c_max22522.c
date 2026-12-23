@@ -8,6 +8,7 @@
 
 #include <zephyr/device.h>
 #include <zephyr/drivers/i2c.h>
+#include <zephyr/drivers/clock_control.h>
 #include <zephyr/drivers/pinctrl.h>
 #include <zephyr/irq.h>
 #include <zephyr/kernel.h>
@@ -60,7 +61,7 @@ struct i2c_max22522_regs {
 
 struct i2c_max22522_config {
 	struct i2c_max22522_regs *regs;
-	uint32_t clock_frequency;
+	const struct device *clock_dev;
 	uint32_t bitrate;
 	const struct pinctrl_dev_config *pinctrl;
 	void (*irq_connect)(void);
@@ -248,8 +249,10 @@ static int i2c_max22522_transfer(const struct device *dev, struct i2c_msg *msgs,
 static int i2c_max22522_set_speed(const struct device *dev, uint32_t dev_config)
 {
 	const struct i2c_max22522_config *config = dev->config;
+	uint32_t clock_frequency;
 	uint32_t frequency;
 	uint32_t period_ns;
+	int ret;
 
 	if ((dev_config & I2C_MODE_CONTROLLER) == 0U || (dev_config & I2C_ADDR_10_BITS) != 0U) {
 		return -ENOTSUP;
@@ -269,10 +272,14 @@ static int i2c_max22522_set_speed(const struct device *dev, uint32_t dev_config)
 		return -ENOTSUP;
 	}
 
+	ret = clock_control_get_rate(config->clock_dev, NULL, &clock_frequency);
+	if (ret != 0) {
+		return ret;
+	}
+
 	period_ns = NSEC_PER_SEC / frequency - I2C_MAX22522_SCL_DELAY_NS;
 	config->regs->clk_prescale =
-		DIV_ROUND_UP((uint64_t)config->clock_frequency * period_ns, 5ULL * NSEC_PER_SEC) -
-		1U;
+		DIV_ROUND_UP((uint64_t)clock_frequency * period_ns, 5ULL * NSEC_PER_SEC) - 1U;
 
 	return 0;
 }
@@ -322,6 +329,10 @@ static int i2c_max22522_init(const struct device *dev)
 	k_mutex_init(&data->lock);
 	k_sem_init(&data->done, 0U, 1U);
 
+	if (!device_is_ready(config->clock_dev)) {
+		return -ENODEV;
+	}
+
 	ret = pinctrl_apply_state(config->pinctrl, PINCTRL_STATE_DEFAULT);
 	if (ret != 0) {
 		return ret;
@@ -360,7 +371,7 @@ static DEVICE_API(i2c, i2c_max22522_api) = {
                                                                                                    \
 	static const struct i2c_max22522_config i2c_max22522_config_##inst = {                     \
 		.regs = (struct i2c_max22522_regs *)DT_INST_REG_ADDR(inst),                        \
-		.clock_frequency = DT_PROP(DT_INST_CLOCKS_CTLR(inst), clock_frequency),            \
+		.clock_dev = DEVICE_DT_GET(DT_INST_CLOCKS_CTLR(inst)),                             \
 		.bitrate = DT_INST_PROP(inst, clock_frequency),                                    \
 		.pinctrl = PINCTRL_DT_INST_DEV_CONFIG_GET(inst),                                   \
 		.irq_connect = i2c_max22522_irq_connect_##inst,                                    \
