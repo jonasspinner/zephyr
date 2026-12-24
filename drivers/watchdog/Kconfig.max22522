@@ -1,0 +1,10 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config WDT_MAX22522
+	bool "MAX22522 watchdog driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_WATCHDOG_ENABLED
+	select HAS_WDT_NO_CALLBACKS
+	help
+	  Driver for the system watchdog of the MAX22522.
