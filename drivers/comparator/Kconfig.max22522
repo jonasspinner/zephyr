@@ -1,0 +1,9 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config COMPARATOR_MAX22522
+	bool "MAX22522 comparator driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_COMPARATOR_ENABLED
+	help
+	  Driver for the comparator of the MAX22522.
