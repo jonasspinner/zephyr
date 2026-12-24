@@ -1,0 +1,51 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 comparator
+
+description: |
+  Comparator with the inputs CIP and CIN and the output CMPO. The output is high if the voltage at
+  CIP is higher than at CIN. It is driven to V5A or ground, also while the comparator is disabled.
+
+  The threshold can come from the DAC if its output DACO1 is connected to one of the inputs, see
+  adi,max22522-dac.
+
+compatible: "adi,max22522-comparator"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+  reg-names:
+    required: true
+
+  interrupts:
+    required: true
+
+  adi,input-range:
+    type: string
+    default: "rail-to-rail"
+    enum:
+      - "high"
+      - "low"
+      - "rail-to-rail"
+    description: |
+      Range of the input voltage. "high" reduces the offset close to V5A, "low" close to ground.
+
+  adi,hysteresis:
+    type: boolean
+    description: Enable the hysteresis of typically 37 mV.
+
+  adi,slow:
+    type: boolean
+    description: Increase the typical propagation delay from 75 ns to 465 ns.
+
+  adi,filter:
+    type: boolean
+    description: Enable the output filter of typically 700 ns.
+
+  adi,debounce:
+    type: boolean
+    description: Debounce the trigger for typically 100 us. This does not affect the output.
