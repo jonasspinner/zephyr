@@ -1,0 +1,63 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 ADC
+
+description: |
+  ADC with 12 bits plus sign and an internal reference of 1.25 V. Up to 8 channels can be
+  configured. Their inputs are listed in <zephyr/dt-bindings/adc/max22522-adc.h>.
+
+  Single-ended channels measure against AGND and have a resolution of 12 bits, differential channels
+  have 13 bits. All channels of a sequence need the same resolution. The only supported gain is
+  ADC_GAIN_1, the only reference ADC_REF_INTERNAL. The oversampling can be up to 5 (32 samples).
+
+  The acquisition time applies before every sample, up to 65535 clock cycles. The default is 10 us.
+
+  GPIO1_3 to GPIO1_6 have pull-down resistors after a reset. Add the pins that are used as analog
+  inputs to the pin configuration to disable them. ADP and ADN do not need a pin configuration.
+
+compatible: "adi,max22522-adc"
+
+include: [adc-controller.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  clocks:
+    required: true
+
+  "#io-channel-cells":
+    const: 1
+
+io-channel-cells:
+  - input
+
+examples:
+  - |
+    #include <zephyr/dt-bindings/adc/max22522-adc.h>
+
+    &pinctrl {
+        adc_gpio1_4: adc_gpio1_4 {
+            pinmux = <MAX22522_GPIO(1, 4)>;
+        };
+    };
+
+    &adc {
+        pinctrl-0 = <&adc_gpio1_4>;
+        pinctrl-names = "default";
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        channel@0 {
+            reg = <0>;
+            zephyr,gain = "ADC_GAIN_1";
+            zephyr,reference = "ADC_REF_INTERNAL";
+            zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+            zephyr,resolution = <12>;
+            zephyr,input-positive = <MAX22522_ADC_BUF_GPIO1_4>;
+        };
+    };

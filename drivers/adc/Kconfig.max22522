@@ -1,0 +1,11 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config ADC_MAX22522
+	bool "MAX22522 ADC driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_ADC_ENABLED
+	select ADC_CONFIGURABLE_INPUTS
+	select PINCTRL
+	help
+	  Enable the ADC driver for the MAX22522.
