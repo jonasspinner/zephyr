@@ -226,6 +226,9 @@ static const struct device *const devices[] = {
 #ifdef CONFIG_COUNTER_WUT_MAX32
 	DEVS_FOR_DT_COMPAT(adi_max32_wut)
 #endif
+#ifdef CONFIG_COUNTER_MAX22522
+	DEVS_FOR_DT_COMPAT(adi_max22522_counter)
+#endif
 #ifdef CONFIG_COUNTER_XLNX_TTC
 	DEVS_FOR_DT_COMPAT(xlnx_ttc_counter)
 #endif
@@ -1373,6 +1376,11 @@ static bool reliable_cancel_capable(const struct device *dev)
 	}
 #endif
 #ifdef CONFIG_COUNTER_RENESAS_RZA2M_OSTM
+	if (single_channel_alarm_capable(dev)) {
+		return true;
+	}
+#endif
+#ifdef CONFIG_COUNTER_MAX22522
 	if (single_channel_alarm_capable(dev)) {
 		return true;
 	}

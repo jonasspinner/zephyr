@@ -1,0 +1,13 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+&pwm {
+	status = "disabled";
+};
+
+&counter {
+	status = "okay";
+};

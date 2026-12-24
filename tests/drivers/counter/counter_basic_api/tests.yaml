@@ -11,6 +11,12 @@ tests:
       - pic32cx_sg41_cult
       - pic32cm_jh01_cpro
     timeout: 600
+  drivers.counter.basic_api.max22522:
+    tags:
+      - drivers
+      - counter
+    platform_allow: max22522evkit
+    timeout: 600
   drivers.counter.basic_api.nrf_zli:
     tags:
       - drivers
