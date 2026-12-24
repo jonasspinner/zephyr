@@ -105,6 +105,12 @@
 			status = "disabled";
 		};
 
+		watchdog: watchdog@40020000 {
+			compatible = "adi,max22522-watchdog";
+			reg = <0x40020000 0x18>;
+			status = "disabled";
+		};
+
 		clk_ctrl: clock-controller@40030000 {
 			compatible = "adi,max22522-clock";
 			reg = <0x40030000 0x90>;
