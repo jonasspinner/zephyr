@@ -136,3 +136,7 @@
 &dac {
 	status = "okay";
 };
+
+&comparator {
+	status = "okay";
+};
