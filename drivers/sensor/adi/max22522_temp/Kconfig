@@ -1,0 +1,10 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config MAX22522_TEMP
+	bool "MAX22522 die temperature sensor"
+	default y
+	depends on DT_HAS_ADI_MAX22522_TEMP_ENABLED
+	select ADC
+	help
+	  Enable the driver for the die temperature sensor of the MAX22522.
