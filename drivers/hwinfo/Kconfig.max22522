@@ -1,0 +1,11 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config HWINFO_MAX22522
+	bool "MAX22522 reset cause"
+	default y
+	depends on DT_HAS_ADI_MAX22522_WATCHDOG_ENABLED
+	select HWINFO_HAS_DRIVER
+	help
+	  Enable the hwinfo driver of the MAX22522. It can only report a reset by the watchdog,
+	  because the hardware does not record other causes.
