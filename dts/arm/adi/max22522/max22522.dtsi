@@ -122,6 +122,14 @@
 			status = "disabled";
 		};
 
+		comparator: comparator@40060000 {
+			compatible = "adi,max22522-comparator";
+			reg = <0x40060000 0x4>, <0x40060020 0x8>;
+			reg-names = "control", "interrupt";
+			interrupts = <9 0>;
+			status = "disabled";
+		};
+
 		dac: dac@40060008 {
 			compatible = "adi,max22522-dac";
 			reg = <0x40060008 0x4>;
