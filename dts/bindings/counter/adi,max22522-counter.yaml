@@ -1,0 +1,24 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 counter
+
+description: |
+  32-bit counter with one alarm, which uses the enhanced timer. It has to be a child node of
+  adi,max22522-timer, and the PWM output of the timer has to be disabled.
+
+  The counter runs from the system clock without a prescaler. Stopping it also resets its value.
+
+compatible: "adi,max22522-counter"
+
+include: base.yaml
+
+examples:
+  - |
+    &pwm {
+        status = "disabled";
+    };
+
+    &counter {
+        status = "okay";
+    };
