@@ -1,0 +1,18 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 die temperature sensor
+
+description: |
+  Temperature sensor inside the MAX22522, which is an input of its ADC. The output is 590 mV at
+  25 °C and rises by 2 mV/°C. The accuracy is typically 13 °C.
+
+  The driver configures the ADC channel in io-channels. The application must not use this channel.
+
+compatible: "adi,max22522-temp"
+
+include: sensor-device.yaml
+
+properties:
+  io-channels:
+    required: true
