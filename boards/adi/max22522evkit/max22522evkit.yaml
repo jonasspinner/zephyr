@@ -12,7 +12,9 @@ supported:
   - dac
   - eeprom
   - gpio
+  - hwinfo
   - i2c
+  - led
   - pwm
   - spi
   - watchdog

@@ -27,6 +27,7 @@
 	};
 
 	aliases {
+		die-temp0 = &die_temp;
 		led0 = &blue_led;
 		watchdog0 = &watchdog;
 	};
@@ -144,4 +145,22 @@
 
 &watchdog {
 	status = "okay";
+};
+
+&die_temp {
+	status = "okay";
+};
+
+&led_outputs {
+	status = "okay";
+
+	green_led: led_1 {
+		index = <0>;
+		label = "D1 green";
+	};
+
+	red_led: led_2 {
+		index = <1>;
+		label = "D1 red";
+	};
 };
