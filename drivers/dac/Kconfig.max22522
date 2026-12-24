@@ -1,0 +1,9 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config DAC_MAX22522
+	bool "MAX22522 DAC driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_DAC_ENABLED
+	help
+	  Enable the DAC driver for the MAX22522.

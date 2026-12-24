@@ -1,0 +1,24 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 DAC
+
+description: |
+  DAC with 6 bits and a single channel at the pin DACO1. The full scale is the supply voltage V5A.
+
+  The output has no buffer and a resistance of 273 kOhm, a load changes its voltage. It is
+  intended for the threshold of the comparator.
+
+compatible: "adi,max22522-dac"
+
+include: dac-controller.yaml
+
+properties:
+  reg:
+    required: true
+
+  "#io-channel-cells":
+    const: 1
+
+io-channel-cells:
+  - output
