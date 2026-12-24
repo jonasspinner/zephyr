@@ -28,6 +28,7 @@
 
 	aliases {
 		led0 = &blue_led;
+		watchdog0 = &watchdog;
 	};
 };
 
@@ -138,5 +139,9 @@
 };
 
 &comparator {
+	status = "okay";
+};
+
+&watchdog {
 	status = "okay";
 };
