@@ -134,3 +134,6 @@ tests:
       - nano_ch57x/ch570
       - nano_ch57x/ch572
     min_ram: 10
+  drivers.comparator.gpio_loopback.max22522:
+    platform_allow:
+      - max22522evkit

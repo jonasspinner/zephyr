@@ -1,0 +1,20 @@
+/*
+ * Copyright The Zephyr Project Contributors
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Connect GPIO1_6 (J4 pin 8) to CIP (J3 pin 2), and CIN (J3 pin 3) to a voltage between 0.5 V and
+ * 2.5 V.
+ */
+
+/ {
+	aliases {
+		test-comp = &comparator;
+	};
+
+	zephyr,user {
+		test-gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
+	};
+};
