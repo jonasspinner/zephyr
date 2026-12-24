@@ -1,0 +1,38 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 LED outputs
+
+description: |
+  The outputs LED1 and LED2 repeat a pattern of 16 steps, each 63 ms long. The brightness is
+  fixed. An LED is on while its output is low.
+
+  Blinking works with periods of 2, 4, 8 or 16 steps, which are 126, 252, 504 and 1008 ms. The
+  driver rounds the on and off times to steps, and returns -ENOTSUP if their sum is another period.
+
+  Every child node is an LED. Its index is 0 for LED1 and 1 for LED2.
+
+compatible: "adi,max22522-led"
+
+include: [base.yaml, led-controller.yaml]
+
+properties:
+  reg:
+    required: true
+
+child-binding:
+  properties:
+    index:
+      required: true
+      enum: [0, 1]
+
+examples:
+  - |
+    &led_outputs {
+        status = "okay";
+
+        led_1 {
+            index = <0>;
+            label = "Status";
+        };
+    };
