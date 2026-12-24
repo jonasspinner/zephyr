@@ -7,6 +7,8 @@ toolchain:
   - zephyr
   - gnuarmemb
 supported:
+  - adc
+  - dac
   - eeprom
   - gpio
   - i2c

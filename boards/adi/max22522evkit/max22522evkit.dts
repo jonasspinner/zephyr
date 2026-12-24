@@ -128,3 +128,11 @@
 	pinctrl-names = "default";
 	status = "okay";
 };
+
+&adc {
+	status = "okay";
+};
+
+&dac {
+	status = "okay";
+};
