@@ -52,6 +52,9 @@
 #define DEFAULT_OPTIONS          (0)
 #endif
 
+/* Without callbacks, an unexpected timeout is only visible as a reset */
+#define CALLBACK(cb) (IS_ENABLED(CONFIG_HAS_WDT_NO_CALLBACKS) ? NULL : (cb))
+
 static const struct device *const wdt = DEVICE_DT_GET(WDT_NODE);
 static struct wdt_timeout_cfg m_cfg_wdt0;
 
@@ -604,7 +607,7 @@ ZTEST(wdt_coverage, test_08b_wdt_disable_check_not_firing)
 	/* Clear flag that is set when the watchdog fires */
 	m_test_08b_value = 0U;
 
-	m_cfg_wdt0.callback = wdt_test_08b_cb;
+	m_cfg_wdt0.callback = CALLBACK(wdt_test_08b_cb);
 	m_cfg_wdt0.flags = DEFAULT_FLAGS;
 	/* Set timeout window to ~500 ms */
 	m_cfg_wdt0.window.max = 500U;
@@ -707,7 +710,7 @@ ZTEST(wdt_coverage, test_08d_wdt_disable_check_timeouts_uninstalled)
 	m_test_08d_B_value = 0U;
 
 	/* Configure Timeout A */
-	m_cfg_wdt0.callback = wdt_test_08d_A_cb;
+	m_cfg_wdt0.callback = CALLBACK(wdt_test_08d_A_cb);
 	m_cfg_wdt0.flags = DEFAULT_FLAGS;
 	/* Set timeout window to ~500 ms */
 	m_cfg_wdt0.window.max = 500U;
@@ -724,7 +727,7 @@ ZTEST(wdt_coverage, test_08d_wdt_disable_check_timeouts_uninstalled)
 	zassert_true(ret == 0, "Watchdog disable error, got unexpected value of %d", ret);
 
 	/* Configure Timeout B */
-	m_cfg_wdt0.callback = wdt_test_08d_B_cb;
+	m_cfg_wdt0.callback = CALLBACK(wdt_test_08d_B_cb);
 	m_cfg_wdt0.flags = DEFAULT_FLAGS;
 	/* Set timeout window to ~500 ms */
 	m_cfg_wdt0.window.max = 500U;
