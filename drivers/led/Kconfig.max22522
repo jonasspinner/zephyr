@@ -1,0 +1,9 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config LED_MAX22522
+	bool "MAX22522 LED driver"
+	default y
+	depends on DT_HAS_ADI_MAX22522_LED_ENABLED
+	help
+	  Enable the driver for the LED1 and LED2 outputs of the MAX22522.
