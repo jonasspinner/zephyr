@@ -43,6 +43,12 @@
 		};
 	};
 
+	die_temp: die-temp {
+		compatible = "adi,max22522-temp";
+		io-channels = <&adc 7>;
+		status = "disabled";
+	};
+
 	soc {
 		/*
 		 * One RAM of 64 kB for code and data. The boot ROM or a debugger loads the
@@ -119,6 +125,12 @@
 			#clock-cells = <0>;
 		};
 
+		led_outputs: led-controller@40040140 {
+			compatible = "adi,max22522-led";
+			reg = <0x40040140 0x10>;
+			status = "disabled";
+		};
+
 		adc: adc@40050000 {
 			compatible = "adi,max22522-adc";
 			reg = <0x40050000 0x24>;
@@ -149,6 +161,11 @@
 			interrupts = <8 0>;
 			clocks = <&clk_ctrl>;
 			status = "disabled";
+
+			counter: counter {
+				compatible = "adi,max22522-counter";
+				status = "disabled";
+			};
 
 			pwm: pwm {
 				compatible = "adi,max22522-pwm";
