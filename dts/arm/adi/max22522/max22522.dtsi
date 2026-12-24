@@ -5,6 +5,8 @@
  */
 
 #include <arm/armv6-m.dtsi>
+#include <zephyr/dt-bindings/adc/adc.h>
+#include <zephyr/dt-bindings/adc/max22522-adc.h>
 #include <zephyr/dt-bindings/gpio/gpio.h>
 #include <zephyr/dt-bindings/i2c/i2c.h>
 #include <zephyr/dt-bindings/pinctrl/max22522-pinctrl.h>
@@ -109,6 +111,22 @@
 			interrupts = <7 0>;
 			clocks = <&clk_osc>;
 			#clock-cells = <0>;
+		};
+
+		adc: adc@40050000 {
+			compatible = "adi,max22522-adc";
+			reg = <0x40050000 0x24>;
+			interrupts = <2 0>;
+			clocks = <&clk_ctrl>;
+			#io-channel-cells = <1>;
+			status = "disabled";
+		};
+
+		dac: dac@40060008 {
+			compatible = "adi,max22522-dac";
+			reg = <0x40060008 0x4>;
+			#io-channel-cells = <1>;
+			status = "disabled";
 		};
 
 		enhanced_timer: timer@40080000 {
