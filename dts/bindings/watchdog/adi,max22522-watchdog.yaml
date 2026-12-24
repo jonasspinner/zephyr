@@ -1,0 +1,19 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: MAX22522 system watchdog
+
+description: |
+  Watchdog with a single timeout of up to 2000 ms and an optional lower limit of the window. It
+  resets the SoC without a callback.
+
+  It runs from the raw oscillator, whose frequency can deviate by about 5 %. It also runs while the
+  core sleeps or is halted by a debugger, so it cannot be paused.
+
+compatible: "adi,max22522-watchdog"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
